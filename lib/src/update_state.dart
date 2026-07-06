@@ -1,0 +1,4 @@
+enum UpdateState {
+  soft,
+  force,
+}

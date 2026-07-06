@@ -1,0 +1,24 @@
+name: smart_update_manager
+description: A smart and user-friendly update manager for Flutter applications with customizable dialogs and multi-platform support.
+version: 0.1.0
+homepage: https://github.com/greelogix/smart_update_manager
+repository: https://github.com/greelogix/smart_update_manager
+issue_tracker: https://github.com/greelogix/smart_update_manager/issues
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  package_info_plus: ^10.1.0
+  url_launcher: ^6.3.2
+  pub_semver: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
