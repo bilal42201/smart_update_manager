@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:pub_semver/pub_semver.dart';
 
 /// Represents an application version and provides logic for comparison.
 @immutable
@@ -6,94 +7,70 @@ class AppVersion implements Comparable<AppVersion> {
   /// The original version string (e.g., "1.2.3" or "1.2.3+4").
   final String raw;
 
-  /// The major version part.
-  final int major;
-
-  /// The minor version part.
-  final int minor;
-
-  /// The patch version part.
-  final int patch;
-
-  /// Additional segments beyond major.minor.patch.
-  final List<int> buildSegments;
+  /// The underlying semantic version.
+  final Version _version;
 
   const AppVersion._({
     required this.raw,
-    required this.major,
-    required this.minor,
-    required this.patch,
-    required this.buildSegments,
-  });
+    required Version version,
+  }) : _version = version;
 
   /// Parses a version string into an [AppVersion].
   ///
   /// Supports:
   /// - Semantic versions: "1.2.3"
-  /// - Versions with build numbers: "1.2.3+4" (build number is stored but ignored for comparison)
-  /// - Shorter versions: "1.2" (defaults missing segments to 0)
-  /// - Longer versions: "1.2.3.4"
+  /// - Versions with build numbers: "1.2.3+4" (build numbers are ignored for comparison)
+  /// - Versions with pre-release tags: "1.2.3-beta.1"
+  /// - Shorter versions: "1.2" (defaults patch to 0)
   factory AppVersion.parse(String version) {
     if (version.isEmpty) {
       return AppVersion.zero();
     }
 
-    // Ignore build number (anything after '+') as per requirements
-    final String cleanVersion = version.split('+').first;
-    final List<String> parts = cleanVersion.split('.');
-
-    final List<int> segments = parts.map((p) => int.tryParse(p) ?? 0).toList();
-
-    return AppVersion._(
-      raw: version,
-      major: segments.isNotEmpty ? segments[0] : 0,
-      minor: segments.length > 1 ? segments[1] : 0,
-      patch: segments.length > 2 ? segments[2] : 0,
-      buildSegments: segments.length > 3 ? segments.sublist(3) : [],
-    );
+    // Strip build number first to ignore them for comparison
+    final versionWithoutBuild = version.split('+').first;
+    
+    try {
+      final ver = Version.parse(versionWithoutBuild);
+      return AppVersion._(raw: version, version: ver);
+    } on FormatException {
+      // Fallback for versions that don't strictly follow semver
+      final parts = versionWithoutBuild.split('.');
+      
+      // Pad with zeros to make at least major.minor.patch
+      while (parts.length < 3) {
+        parts.add('0');
+      }
+      
+      try {
+        final ver = Version.parse(parts.take(3).join('.'));
+        return AppVersion._(raw: version, version: ver);
+      } catch (e) {
+        return AppVersion.zero();
+      }
+    }
   }
 
   /// Creates an [AppVersion] representing "0.0.0".
-  factory AppVersion.zero() => const AppVersion._(
+  factory AppVersion.zero() => AppVersion._(
         raw: '0.0.0',
-        major: 0,
-        minor: 0,
-        patch: 0,
-        buildSegments: [],
+        version: Version(0, 0, 0),
       );
 
   @override
-  int compareTo(AppVersion other) {
-    if (major != other.major) return major.compareTo(other.major);
-    if (minor != other.minor) return minor.compareTo(other.minor);
-    if (patch != other.patch) return patch.compareTo(other.patch);
-
-    final int maxSegments = buildSegments.length > other.buildSegments.length
-        ? buildSegments.length
-        : other.buildSegments.length;
-
-    for (int i = 0; i < maxSegments; i++) {
-      final int thisSeg = i < buildSegments.length ? buildSegments[i] : 0;
-      final int otherSeg =
-          i < other.buildSegments.length ? other.buildSegments[i] : 0;
-      if (thisSeg != otherSeg) return thisSeg.compareTo(otherSeg);
-    }
-
-    return 0;
-  }
+  int compareTo(AppVersion other) => _version.compareTo(other._version);
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) || other is AppVersion && compareTo(other) == 0;
 
   @override
-  int get hashCode =>
-      Object.hash(major, minor, patch, Object.hashAll(buildSegments));
+  int get hashCode => _version.hashCode;
 
-  bool operator <(AppVersion other) => compareTo(other) < 0;
-  bool operator <=(AppVersion other) => compareTo(other) <= 0;
-  bool operator >(AppVersion other) => compareTo(other) > 0;
-  bool operator >=(AppVersion other) => compareTo(other) >= 0;
+  bool operator <(AppVersion other) => _version < other._version;
+  bool operator <=(AppVersion other) => _version <= other._version;
+  bool operator >(AppVersion other) => _version > other._version;
+  bool operator >=(AppVersion other) => _version >= other._version;
 
   @override
   String toString() => raw;

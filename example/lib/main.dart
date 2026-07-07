@@ -49,6 +49,10 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
       latestAvailableVersion: AppVersion.parse(_latestAvailable),
       androidId: 'com.example.app', // Placeholder
       iosId: '123456789', // Placeholder
+      macAppStoreId: '987654321', // Placeholder
+      windowsStoreId: '9WZDNCRFJ3QB', // Placeholder
+      linuxUpdateUrl: 'https://example.com/linux-update', // Placeholder
+      customUrl: 'https://example.com/update', // Fallback for any platform
     );
 
     if (silent) {

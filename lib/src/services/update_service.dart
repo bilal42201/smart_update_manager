@@ -20,8 +20,8 @@ class UpdateService {
     final currentVersion =
         AppVersion.parse('${packageInfo.version}+${packageInfo.buildNumber}');
 
-    AppVersion minimumRequiredVersion = config.minimumRequiredVersion;
-    AppVersion latestAvailableVersion = config.latestAvailableVersion;
+    AppVersion? minimumRequiredVersion = config.minimumRequiredVersion;
+    AppVersion? latestAvailableVersion = config.latestAvailableVersion;
 
     if (Platform.isAndroid) {
       minimumRequiredVersion = config.minimumRequiredAndroidVersion ?? minimumRequiredVersion;
@@ -40,10 +40,33 @@ class UpdateService {
       latestAvailableVersion = config.latestLinuxVersion ?? latestAvailableVersion;
     }
 
+    // If no versions are configured, return none
+    if (minimumRequiredVersion == null && latestAvailableVersion == null) {
+      return UpdateState.none;
+    }
+
+    // If we have minimum but no latest, use minimum for both to force update
+    if (minimumRequiredVersion != null && latestAvailableVersion == null) {
+      return UpdateResolver.resolve(
+        current: currentVersion,
+        minimum: minimumRequiredVersion,
+        latest: minimumRequiredVersion,
+      );
+    }
+
+    // If we have latest but no minimum, use latest for both to only offer soft update
+    if (minimumRequiredVersion == null && latestAvailableVersion != null) {
+      return UpdateResolver.resolve(
+        current: currentVersion,
+        minimum: latestAvailableVersion,
+        latest: latestAvailableVersion,
+      );
+    }
+
     return UpdateResolver.resolve(
       current: currentVersion,
-      minimum: minimumRequiredVersion,
-      latest: latestAvailableVersion,
+      minimum: minimumRequiredVersion!,
+      latest: latestAvailableVersion!,
     );
   }
 

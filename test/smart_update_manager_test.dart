@@ -5,44 +5,38 @@ void main() {
   group('AppVersion', () {
     test('parses simple semantic version', () {
       final v = AppVersion.parse('1.2.3');
-      expect(v.major, 1);
-      expect(v.minor, 2);
-      expect(v.patch, 3);
+      expect(v.toString(), '1.2.3');
     });
 
     test('ignores build number for comparison', () {
       final v1 = AppVersion.parse('1.2.3+45');
       final v2 = AppVersion.parse('1.2.3+1');
+      final v3 = AppVersion.parse('1.2.3');
       expect(v1 == v2, isTrue);
+      expect(v1 == v3, isTrue);
       expect(v1.compareTo(v2), 0);
+      expect(v1.compareTo(v3), 0);
     });
 
     test('handles shorter versions', () {
       final v = AppVersion.parse('1.2');
-      expect(v.major, 1);
-      expect(v.minor, 2);
-      expect(v.patch, 0);
-    });
-
-    test('handles longer versions', () {
-      final v = AppVersion.parse('1.2.3.4');
-      expect(v.major, 1);
-      expect(v.minor, 2);
-      expect(v.patch, 3);
-      expect(v.buildSegments, [4]);
+      expect(v.toString(), '1.2');
     });
 
     test('numerical comparison works correctly', () {
       expect(AppVersion.parse('2.0.0') > AppVersion.parse('1.9.9'), isTrue);
       expect(AppVersion.parse('1.2.0') > AppVersion.parse('1.1.9'), isTrue);
       expect(AppVersion.parse('1.2.3') > AppVersion.parse('1.2.2'), isTrue);
-      expect(AppVersion.parse('1.2.3.1') > AppVersion.parse('1.2.3.0'), isTrue);
     });
 
-    test('malformed version fails safely (defaults to 0)', () {
+    test('malformed version fails safely (defaults to 0.0.0)', () {
       final v = AppVersion.parse('abc.def');
-      expect(v.major, 0);
-      expect(v.minor, 0);
+      expect(v == AppVersion.zero(), isTrue);
+    });
+
+    test('supports pre-release versions', () {
+      expect(AppVersion.parse('1.2.3-beta.1') < AppVersion.parse('1.2.3'), isTrue);
+      expect(AppVersion.parse('1.2.3-rc.1') > AppVersion.parse('1.2.3-beta.2'), isTrue);
     });
   });
 

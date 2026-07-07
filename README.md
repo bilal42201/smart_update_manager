@@ -20,7 +20,7 @@ Add the following to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_update_manager: ^0.1.0
+  smart_update_manager: ^0.0.2
 ```
 
 > **Important**: After adding this package, stop your application completely and run it again using `flutter run`. A Hot Reload or Hot Restart is not sufficient because the package depends on native plugins.
@@ -31,12 +31,31 @@ dependencies:
 
 Create an `UpdateConfig` with your version thresholds and store identifiers. Usually, you'll fetch these from your backend or Firebase Remote Config.
 
+**Option 1: Global versions for all platforms**
 ```dart
 final config = UpdateConfig(
   minimumRequiredVersion: AppVersion.parse('1.1.0'), // Force update below this
   latestAvailableVersion: AppVersion.parse('1.2.0'), // Soft update below this
   androidId: 'com.your.package',
   iosId: '123456789',
+);
+```
+
+**Option 2: Platform-specific versions**
+```dart
+final config = UpdateConfig(
+  // Android versions
+  minimumRequiredAndroidVersion: AppVersion.parse('1.0.0'),
+  latestAndroidVersion: AppVersion.parse('1.1.0'),
+  androidId: 'com.your.package',
+  // iOS versions
+  minimumRequiredIOSVersion: AppVersion.parse('1.2.0'),
+  latestIOSVersion: AppVersion.parse('1.3.0'),
+  iosId: '123456789',
+  // macOS versions
+  minimumRequiredMacOSVersion: AppVersion.parse('2.0.0'),
+  latestMacOSVersion: AppVersion.parse('2.1.0'),
+  macAppStoreId: '987654321',
 );
 ```
 
@@ -103,6 +122,10 @@ if (state == UpdateState.force) {
 |----------|-----------|-------------|
 | Android  | ✅         | Google Play Store |
 | iOS      | ✅         | Apple App Store |
+| macOS    | ✅         | Mac App Store |
+| Windows  | ✅         | Microsoft Store |
+| Linux    | ✅         | Custom Update URL |
+| Web      | ✅         | (skips update checks) |
 
 ## License
 

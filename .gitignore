@@ -42,3 +42,26 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# iOS/Xcode related
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/Flutter.podspec
+**/ios/.generated/
+**/ios/Pods/
+**/ios/Runner.xcworkspace/xcshareddata/
+**/ios/Runner.xcodeproj/xcuserdata/
+
+# macOS/Xcode related
+**/macos/Flutter/Flutter-Debug.xcconfig
+**/macos/Flutter/Flutter-Release.xcconfig
+**/macos/Flutter/Flutter.podspec
+**/macos/Pods/
+**/macos/Runner.xcworkspace/xcshareddata/
+**/macos/Runner.xcodeproj/xcuserdata/
+
+# Windows related
+**/windows/flutter/ephemeral/
+
+# Linux related
+**/linux/flutter/ephemeral/
+

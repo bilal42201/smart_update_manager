@@ -70,6 +70,7 @@ void main() {
     final config = UpdateConfig(
       minimumRequiredVersion: AppVersion.parse('9.9.9'),
       latestAvailableVersion: AppVersion.parse('9.9.9'),
+      customUrl: 'https://example.com/update', // Use customUrl which works on all platforms
     );
 
     // Mocking the context and navigator

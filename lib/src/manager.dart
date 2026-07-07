@@ -43,9 +43,8 @@ class SmartUpdateManager {
     TextStyle? messageTextStyle,
   }) async {
     final state = await UpdateService.checkUpdate(config);
-    final storeUrl = UpdateService.getStoreUrl(config);
 
-    if (state == UpdateState.none || storeUrl == null || !context.mounted) {
+    if (state == UpdateState.none || !context.mounted) {
       return state;
     }
 
@@ -55,7 +54,7 @@ class SmartUpdateManager {
       context: context,
       barrierDismissible: isForce ? false : barrierDismissible,
       builder: (dialogContext) {
-        final onUpdate = () async {
+        Future<void> onUpdate() async {
           if (!isForce && dialogContext.mounted) {
             Navigator.of(dialogContext).pop();
           }
@@ -67,7 +66,7 @@ class SmartUpdateManager {
             linuxUpdateUrl: config.linuxUpdateUrl,
             customUrl: config.customUrl,
           );
-        };
+        }
         final onLater = isForce ? null : () => Navigator.of(dialogContext).pop();
 
         if (dialogBuilder != null) {

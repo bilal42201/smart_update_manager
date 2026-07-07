@@ -4,11 +4,11 @@ import '../models/version_model.dart';
 class UpdateConfig {
   /// The minimum required version of the app (for all platforms, if no platform-specific version is set).
   /// If current version < [minimumRequiredVersion], a force update is required.
-  final AppVersion minimumRequiredVersion;
+  final AppVersion? minimumRequiredVersion;
 
   /// The latest available version of the app (for all platforms, if no platform-specific version is set).
   /// If current version < [latestAvailableVersion], a soft update is available.
-  final AppVersion latestAvailableVersion;
+  final AppVersion? latestAvailableVersion;
 
   /// The Android package name (e.g., 'com.example.app').
   final String? androidId;
@@ -60,8 +60,8 @@ class UpdateConfig {
   final AppVersion? latestLinuxVersion;
 
   const UpdateConfig({
-    required this.minimumRequiredVersion,
-    required this.latestAvailableVersion,
+    this.minimumRequiredVersion,
+    this.latestAvailableVersion,
     this.androidId,
     this.iosId,
     this.macAppStoreId,
