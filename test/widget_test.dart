@@ -15,6 +15,28 @@ void main() {
       installerStore: null,
     );
   });
+
+  test('a latest version alone never forces an update', () async {
+    final available =
+        UpdateConfig(latestAvailableVersion: AppVersion.parse('1.1.0'));
+    final current =
+        UpdateConfig(latestAvailableVersion: AppVersion.parse('1.0.0'));
+
+    expect(await UpdateService.checkUpdate(available), UpdateState.soft);
+    expect(await UpdateService.checkUpdate(current), UpdateState.none);
+  });
+
+  test('an explicit minimum still forces an update', () async {
+    final minimum = AppVersion.parse('1.1.0');
+    expect(
+      await UpdateService.checkUpdate(
+          UpdateConfig(minimumRequiredVersion: minimum)),
+      UpdateState.force,
+    );
+    expect(await UpdateService.checkUpdate(const UpdateConfig()),
+        UpdateState.none);
+  });
+
   testWidgets('UpdateDialog shows default titles and messages',
       (WidgetTester tester) async {
     await tester.pumpWidget(
