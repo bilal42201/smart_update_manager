@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Keep updates optional when only the latest available version is set.
+
 ## 0.0.2
 
 - **Fix**: Updated README to mention full application restart required after installation.

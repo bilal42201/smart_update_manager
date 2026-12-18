@@ -54,11 +54,11 @@ class UpdateService {
       );
     }
 
-    // If we have latest but no minimum, use latest for both to only offer soft update
+    // Without a minimum, an available update is always optional.
     if (minimumRequiredVersion == null && latestAvailableVersion != null) {
       return UpdateResolver.resolve(
         current: currentVersion,
-        minimum: latestAvailableVersion,
+        minimum: currentVersion,
         latest: latestAvailableVersion,
       );
     }
