@@ -2,6 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_update_manager/smart_update_manager.dart';
 
 void main() {
+  test('a malformed store URL returns false instead of throwing', () async {
+    expect(
+        await StoreService.openStore(customUrl: 'https://[invalid'), isFalse);
+  });
+
   group('AppVersion', () {
     test('parses simple semantic version', () {
       final v = AppVersion.parse('1.2.3');
@@ -35,8 +40,10 @@ void main() {
     });
 
     test('supports pre-release versions', () {
-      expect(AppVersion.parse('1.2.3-beta.1') < AppVersion.parse('1.2.3'), isTrue);
-      expect(AppVersion.parse('1.2.3-rc.1') > AppVersion.parse('1.2.3-beta.2'), isTrue);
+      expect(
+          AppVersion.parse('1.2.3-beta.1') < AppVersion.parse('1.2.3'), isTrue);
+      expect(AppVersion.parse('1.2.3-rc.1') > AppVersion.parse('1.2.3-beta.2'),
+          isTrue);
     });
   });
 

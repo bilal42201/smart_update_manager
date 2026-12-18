@@ -54,7 +54,8 @@ class StoreService {
   }
 
   static Future<bool> _launchUrl(String url) async {
-    final uri = Uri.parse(url);
+    final uri = Uri.tryParse(url);
+    if (uri == null) return false;
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (e) {

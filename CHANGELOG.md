@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Return false for malformed store URLs instead of throwing a format exception.
 - Keep updates optional when only the latest available version is set.
 
 ## 0.0.2
