@@ -18,3 +18,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos lib test
       - run: flutter test --no-pub
+      - name: Install example dependencies
+        working-directory: example
+        run: flutter pub get
+      - name: Check optional and required update prompts
+        working-directory: example
+        run: flutter test --no-pub
