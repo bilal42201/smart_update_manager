@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models/update_config.dart';
 import 'models/update_state.dart';
 import 'services/store_service.dart';
@@ -34,9 +34,13 @@ class SmartUpdateManager {
     String? updateButtonText,
     String? laterButtonText,
     bool barrierDismissible = false,
-    Widget Function(BuildContext context, UpdateState state,
-            VoidCallback onUpdate, VoidCallback? onLater)?
-        dialogBuilder,
+    Widget Function(
+      BuildContext context,
+      UpdateState state,
+      VoidCallback onUpdate,
+      VoidCallback? onLater,
+    )?
+    dialogBuilder,
     ButtonStyle? updateButtonStyle,
     ButtonStyle? laterButtonStyle,
     TextStyle? titleTextStyle,
@@ -67,7 +71,10 @@ class SmartUpdateManager {
             customUrl: config.customUrl,
           );
         }
-        final onLater = isForce ? null : () => Navigator.of(dialogContext).pop();
+
+        final onLater = isForce
+            ? null
+            : () => Navigator.of(dialogContext).pop();
 
         if (dialogBuilder != null) {
           return dialogBuilder(dialogContext, state, onUpdate, onLater);
@@ -80,9 +87,9 @@ class SmartUpdateManager {
               : (softUpdateTitle ?? 'Update Available'),
           message: isForce
               ? (forceUpdateMessage ??
-                  'A new version of the app is required to continue.')
+                    'A new version of the app is required to continue.')
               : (softUpdateMessage ??
-                  'A new version is available. Would you like to update now?'),
+                    'A new version is available. Would you like to update now?'),
           updateButtonText: updateButtonText ?? 'Update Now',
           laterButtonText: laterButtonText ?? 'Later',
           onUpdate: onUpdate,

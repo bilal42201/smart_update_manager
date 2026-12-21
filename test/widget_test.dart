@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_update_manager/smart_update_manager.dart';
 import 'package:smart_update_manager/src/ui/update_dialogs.dart';
@@ -17,10 +17,12 @@ void main() {
   });
 
   test('a latest version alone never forces an update', () async {
-    final available =
-        UpdateConfig(latestAvailableVersion: AppVersion.parse('1.1.0'));
-    final current =
-        UpdateConfig(latestAvailableVersion: AppVersion.parse('1.0.0'));
+    final available = UpdateConfig(
+      latestAvailableVersion: AppVersion.parse('1.1.0'),
+    );
+    final current = UpdateConfig(
+      latestAvailableVersion: AppVersion.parse('1.0.0'),
+    );
 
     expect(await UpdateService.checkUpdate(available), UpdateState.soft);
     expect(await UpdateService.checkUpdate(current), UpdateState.none);
@@ -30,15 +32,19 @@ void main() {
     final minimum = AppVersion.parse('1.1.0');
     expect(
       await UpdateService.checkUpdate(
-          UpdateConfig(minimumRequiredVersion: minimum)),
+        UpdateConfig(minimumRequiredVersion: minimum),
+      ),
       UpdateState.force,
     );
-    expect(await UpdateService.checkUpdate(const UpdateConfig()),
-        UpdateState.none);
+    expect(
+      await UpdateService.checkUpdate(const UpdateConfig()),
+      UpdateState.none,
+    );
   });
 
-  testWidgets('UpdateDialog shows default titles and messages',
-      (WidgetTester tester) async {
+  testWidgets('UpdateDialog shows default titles and messages', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: UpdateDialog(
@@ -59,8 +65,9 @@ void main() {
     expect(find.text('Later'), findsOneWidget);
   });
 
-  testWidgets('UpdateDialog applies custom styles',
-      (WidgetTester tester) async {
+  testWidgets('UpdateDialog applies custom styles', (
+    WidgetTester tester,
+  ) async {
     const titleStyle = TextStyle(color: Colors.red);
     const messageStyle = TextStyle(color: Colors.blue);
 
@@ -87,12 +94,14 @@ void main() {
     expect(messageText.style?.color, Colors.blue);
   });
 
-  testWidgets('FlutterAppUpdateManager uses dialogBuilder',
-      (WidgetTester tester) async {
+  testWidgets('FlutterAppUpdateManager uses dialogBuilder', (
+    WidgetTester tester,
+  ) async {
     final config = UpdateConfig(
       minimumRequiredVersion: AppVersion.parse('9.9.9'),
       latestAvailableVersion: AppVersion.parse('9.9.9'),
-      customUrl: 'https://example.com/update', // Use customUrl which works on all platforms
+      customUrl:
+          'https://example.com/update', // Use customUrl which works on all platforms
     );
 
     // Mocking the context and navigator
@@ -106,9 +115,7 @@ void main() {
                   context,
                   config: config,
                   dialogBuilder: (context, state, onUpdate, onLater) {
-                    return const AlertDialog(
-                      title: Text('Custom Dialog'),
-                    );
+                    return const AlertDialog(title: Text('Custom Dialog'));
                   },
                 );
               },
@@ -123,7 +130,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Custom Dialog'), findsOneWidget);
-    expect(find.text('Update Available'),
-        findsNothing); // Default dialog title should not be there
+    expect(
+      find.text('Update Available'),
+      findsNothing,
+    ); // Default dialog title should not be there
   });
 }
