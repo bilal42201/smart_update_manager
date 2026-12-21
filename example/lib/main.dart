@@ -39,7 +39,7 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
     super.initState();
     // Example of checking on launch
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkUpdate(silent: true);
+      if (mounted) _checkUpdate(silent: true);
     });
   }
 
@@ -55,32 +55,19 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
       customUrl: 'https://example.com/update', // Fallback for any platform
     );
 
-    if (silent) {
-      // Automatic check on launch
-      await SmartUpdateManager.checkAndShowUpdate(
-        context,
-        config: config,
-      );
-    } else {
-      // Manual check triggered by button
-      final state = await SmartUpdateManager.checkUpdate(config);
+    final state = await SmartUpdateManager.checkAndShowUpdate(
+      context,
+      config: config,
+      softUpdateTitle: silent ? null : 'New Version Available',
+      softUpdateMessage: silent
+          ? null
+          : 'A new version ($_latestAvailable) is available. Would you like to update?',
+    );
 
-      if (!mounted) return;
-
-      if (state == UpdateState.none) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Your app is already up to date!')),
-        );
-      } else {
-        await SmartUpdateManager.checkAndShowUpdate(
-          context,
-          config: config,
-          softUpdateTitle: 'New Version Available',
-          softUpdateMessage:
-              'A new version ($_latestAvailable) is available. Would you like to update?',
-        );
-      }
-    }
+    if (!mounted || silent || state != UpdateState.none) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Your app is already up to date!')),
+    );
   }
 
   @override
