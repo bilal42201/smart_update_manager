@@ -22,7 +22,7 @@ Add the following to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_update_manager: ^0.1.1
+  smart_update_manager: ^0.2.0
 ```
 
 > **Important**: After adding this package, stop your application completely and run it again using `flutter run`. A Hot Reload or Hot Restart is not sufficient because the package depends on native plugins.

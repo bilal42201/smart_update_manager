@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.2.0
+
+- Use standalone Material and Cupertino packages. Requires Flutter 3.44 or later and Dart 3.12 or later.
+- Demonstrate custom dialog navigation and avoid duplicate checks in the simulator.
+
 ## 0.1.1
 
 - Return false for malformed store URLs instead of throwing a format exception.
