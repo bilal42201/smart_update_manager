@@ -1,6 +1,6 @@
 # Smart Update Manager 📦
 
-A plug-and-play solution to detect app updates and enforce soft or force updates on Android and iOS.
+A plug-and-play solution to detect app updates and enforce soft or force updates on Android, iOS, macOS, Windows, and Linux.
 
 [![pub package](https://img.shields.io/pub/v/smart_update_manager.svg)](https://pub.dev/packages/smart_update_manager)
 [![License: MIT](https://img.shields.io/badge/License: MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -9,10 +9,12 @@ A plug-and-play solution to detect app updates and enforce soft or force updates
 
 - ✅ **Semantic Versioning**: Robust numerical comparison (ignoring build numbers).
 - ✅ **Update States**: Distinct logic for `Force`, `Soft`, and `No Update`.
+- ✅ **Platform-Specific Versions**: Set different version thresholds for Android, iOS, macOS, Windows, and Linux (with global fallback).
 - ✅ **Plug-and-Play UI**: Default Material and Cupertino dialogs built-in.
-- ✅ **Store Redirection**: Automatic handling for App Store and Play Store.
-- ✅ **Customizable**: Override titles, messages, and behavior.
+- ✅ **Store Redirection**: Automatic handling for Google Play Store, Apple App Store, Mac App Store, and Microsoft Store.
+- ✅ **Customizable**: Override titles, messages, and dialog styling.
 - ✅ **Production Ready**: Lightweight with minimal dependencies.
+- ✅ **Cross-Platform Support**: Android, iOS, macOS, Windows, Linux, and Web (Web skips updates).
 
 ## Installation
 
@@ -20,7 +22,7 @@ Add the following to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_update_manager: ^0.0.2
+  smart_update_manager: ^0.1.0
 ```
 
 > **Important**: After adding this package, stop your application completely and run it again using `flutter run`. A Hot Reload or Hot Restart is not sufficient because the package depends on native plugins.
@@ -41,23 +43,22 @@ final config = UpdateConfig(
 );
 ```
 
-**Option 2: Platform-specific versions**
+**Option 2: Platform-specific versions (with global fallback)**
 ```dart
 final config = UpdateConfig(
-  // Android versions
-  minimumRequiredAndroidVersion: AppVersion.parse('1.0.0'),
-  latestAndroidVersion: AppVersion.parse('1.1.0'),
+  // Global versions (used if no platform-specific version is set)
+  minimumRequiredVersion: AppVersion.parse('1.0.0'), // Fallback for all platforms
+  latestAvailableVersion: AppVersion.parse('1.0.6'), // Fallback for all platforms
+  // Android versions (overrides global)
+  minimumRequiredAndroidVersion: AppVersion.parse('1.2.0'),
+  latestAndroidVersion: AppVersion.parse('1.3.0'),
   androidId: 'com.your.package',
-  // iOS versions
-  minimumRequiredIOSVersion: AppVersion.parse('1.2.0'),
-  latestIOSVersion: AppVersion.parse('1.3.0'),
+  // iOS versions (not set, so uses global versions)
   iosId: '123456789',
-  // macOS versions
-  minimumRequiredMacOSVersion: AppVersion.parse('2.0.0'),
-  latestMacOSVersion: AppVersion.parse('2.1.0'),
-  macAppStoreId: '987654321',
 );
 ```
+
+> **How it works**: Platform-specific versions take precedence. If a platform doesn't have specific versions set, it falls back to the global versions. This is perfect for when you want most platforms to use the same versions but need different thresholds for one or two specific platforms.
 
 ### 2. Check and Show Update Dialog
 
