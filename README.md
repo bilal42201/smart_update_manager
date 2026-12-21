@@ -22,7 +22,7 @@ Add the following to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_update_manager: ^0.1.0
+  smart_update_manager: ^0.1.1
 ```
 
 > **Important**: After adding this package, stop your application completely and run it again using `flutter run`. A Hot Reload or Hot Restart is not sufficient because the package depends on native plugins.
@@ -89,21 +89,19 @@ await SmartUpdateManager.checkAndShowUpdate(
 
 ## Full UI Customization
 
-For complete control over the UI, use the `dialogBuilder`. This allows you to show a bottom sheet, a full-screen page, or a completely custom dialog.
+A custom builder replaces the built-in dialog, including its back button handling. For a required update, the manager disables taps outside the dialog and supplies a null `onLater`. Use `PopScope` to prevent back navigation too.
+
+Copy the [Material dialog builder](https://github.com/greelogix/smart_update_manager/blob/main/example/lib/custom_update_dialog.dart) into your app and pass it to the manager.
 
 ```dart
 await SmartUpdateManager.checkAndShowUpdate(
   context,
   config: config,
-  dialogBuilder: (context, state, onUpdate, onLater) {
-    return MyCustomUpdateWidget(
-      isForce: state == UpdateState.force,
-      onUpdate: onUpdate,
-      onLater: onLater,
-    );
-  },
+  dialogBuilder: buildUpdateDialog,
 );
 ```
+
+Wire the buttons directly to the supplied callbacks. For an optional update, `onLater` dismisses the dialog and `onUpdate` dismisses it before opening the store. Calling `Navigator.pop` again can close the page underneath.
 
 ## Manual Control
 
