@@ -17,27 +17,38 @@ class UpdateService {
 
     final packageInfo = await PackageInfo.fromPlatform();
     // Combine version and build number for robust comparison
-    final currentVersion =
-        AppVersion.parse('${packageInfo.version}+${packageInfo.buildNumber}');
+    final currentVersion = AppVersion.parse(
+      '${packageInfo.version}+${packageInfo.buildNumber}',
+    );
 
     AppVersion? minimumRequiredVersion = config.minimumRequiredVersion;
     AppVersion? latestAvailableVersion = config.latestAvailableVersion;
 
     if (Platform.isAndroid) {
-      minimumRequiredVersion = config.minimumRequiredAndroidVersion ?? minimumRequiredVersion;
-      latestAvailableVersion = config.latestAndroidVersion ?? latestAvailableVersion;
+      minimumRequiredVersion =
+          config.minimumRequiredAndroidVersion ?? minimumRequiredVersion;
+      latestAvailableVersion =
+          config.latestAndroidVersion ?? latestAvailableVersion;
     } else if (Platform.isIOS) {
-      minimumRequiredVersion = config.minimumRequiredIOSVersion ?? minimumRequiredVersion;
-      latestAvailableVersion = config.latestIOSVersion ?? latestAvailableVersion;
+      minimumRequiredVersion =
+          config.minimumRequiredIOSVersion ?? minimumRequiredVersion;
+      latestAvailableVersion =
+          config.latestIOSVersion ?? latestAvailableVersion;
     } else if (Platform.isMacOS) {
-      minimumRequiredVersion = config.minimumRequiredMacOSVersion ?? minimumRequiredVersion;
-      latestAvailableVersion = config.latestMacOSVersion ?? latestAvailableVersion;
+      minimumRequiredVersion =
+          config.minimumRequiredMacOSVersion ?? minimumRequiredVersion;
+      latestAvailableVersion =
+          config.latestMacOSVersion ?? latestAvailableVersion;
     } else if (Platform.isWindows) {
-      minimumRequiredVersion = config.minimumRequiredWindowsVersion ?? minimumRequiredVersion;
-      latestAvailableVersion = config.latestWindowsVersion ?? latestAvailableVersion;
+      minimumRequiredVersion =
+          config.minimumRequiredWindowsVersion ?? minimumRequiredVersion;
+      latestAvailableVersion =
+          config.latestWindowsVersion ?? latestAvailableVersion;
     } else if (Platform.isLinux) {
-      minimumRequiredVersion = config.minimumRequiredLinuxVersion ?? minimumRequiredVersion;
-      latestAvailableVersion = config.latestLinuxVersion ?? latestAvailableVersion;
+      minimumRequiredVersion =
+          config.minimumRequiredLinuxVersion ?? minimumRequiredVersion;
+      latestAvailableVersion =
+          config.latestLinuxVersion ?? latestAvailableVersion;
     }
 
     // If no versions are configured, return none
@@ -79,7 +90,9 @@ class UpdateService {
     }
 
     if (Platform.isAndroid && config.androidId != null) {
-      return Uri.tryParse('https://play.google.com/store/apps/details?id=${config.androidId}');
+      return Uri.tryParse(
+        'https://play.google.com/store/apps/details?id=${config.androidId}',
+      );
     }
 
     if (Platform.isIOS && config.iosId != null) {
@@ -87,11 +100,15 @@ class UpdateService {
     }
 
     if (Platform.isMacOS && config.macAppStoreId != null) {
-      return Uri.tryParse('macappstore://apps.apple.com/app/id${config.macAppStoreId}');
+      return Uri.tryParse(
+        'macappstore://apps.apple.com/app/id${config.macAppStoreId}',
+      );
     }
 
     if (Platform.isWindows && config.windowsStoreId != null) {
-      return Uri.tryParse('ms-windows-store://pdp/?productid=${config.windowsStoreId}');
+      return Uri.tryParse(
+        'ms-windows-store://pdp/?productid=${config.windowsStoreId}',
+      );
     }
 
     if (Platform.isLinux && config.linuxUpdateUrl != null) {

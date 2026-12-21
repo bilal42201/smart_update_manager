@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/update_state.dart';
 
 /// Default dialog for update prompts.
@@ -102,7 +102,8 @@ class UpdateDialog extends StatelessWidget {
                 laterButtonText!,
                 style: laterButtonStyle != null
                     ? TextStyle(
-                        color: laterButtonStyle!.foregroundColor?.resolve({}))
+                        color: laterButtonStyle!.foregroundColor?.resolve({}),
+                      )
                     : null,
               ),
             ),
@@ -113,7 +114,8 @@ class UpdateDialog extends StatelessWidget {
               updateButtonText,
               style: updateButtonStyle != null
                   ? TextStyle(
-                      color: updateButtonStyle!.foregroundColor?.resolve({}))
+                      color: updateButtonStyle!.foregroundColor?.resolve({}),
+                    )
                   : null,
             ),
           ),

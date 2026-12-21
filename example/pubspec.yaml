@@ -9,6 +9,7 @@ environment:
   flutter: ">=3.0.0"
 
 dependencies:
+  material_ui: ^1.0.0
   flutter:
     sdk: flutter
   smart_update_manager:

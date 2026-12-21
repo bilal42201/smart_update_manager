@@ -10,10 +10,7 @@ class AppVersion implements Comparable<AppVersion> {
   /// The underlying semantic version.
   final Version _version;
 
-  const AppVersion._({
-    required this.raw,
-    required Version version,
-  }) : _version = version;
+  const AppVersion._({required this.raw, required this._version});
 
   /// Parses a version string into an [AppVersion].
   ///
@@ -29,19 +26,19 @@ class AppVersion implements Comparable<AppVersion> {
 
     // Strip build number first to ignore them for comparison
     final versionWithoutBuild = version.split('+').first;
-    
+
     try {
       final ver = Version.parse(versionWithoutBuild);
       return AppVersion._(raw: version, version: ver);
     } on FormatException {
       // Fallback for versions that don't strictly follow semver
       final parts = versionWithoutBuild.split('.');
-      
+
       // Pad with zeros to make at least major.minor.patch
       while (parts.length < 3) {
         parts.add('0');
       }
-      
+
       try {
         final ver = Version.parse(parts.take(3).join('.'));
         return AppVersion._(raw: version, version: ver);
@@ -52,10 +49,8 @@ class AppVersion implements Comparable<AppVersion> {
   }
 
   /// Creates an [AppVersion] representing "0.0.0".
-  factory AppVersion.zero() => AppVersion._(
-        raw: '0.0.0',
-        version: Version(0, 0, 0),
-      );
+  factory AppVersion.zero() =>
+      AppVersion._(raw: '0.0.0', version: Version(0, 0, 0));
 
   @override
   int compareTo(AppVersion other) => _version.compareTo(other._version);
