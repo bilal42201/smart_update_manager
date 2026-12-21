@@ -64,3 +64,12 @@ app.*.map.json
 
 # Linux related
 **/linux/flutter/ephemeral/
+
+# Exclude Flutter-generated host configuration from the example archive.
+android/local.properties
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Flutter/ephemeral/
