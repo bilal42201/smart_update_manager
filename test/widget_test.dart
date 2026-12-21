@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_update_manager/smart_update_manager.dart';
-import 'package:smart_update_manager/src/ui/update_dialogs.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
