@@ -24,3 +24,12 @@ jobs:
       - name: Check optional and required update prompts
         working-directory: example
         run: flutter test --no-pub
+      - name: Check the release archive for host configuration
+        shell: bash
+        run: |
+          set -eo pipefail
+          dart pub publish --dry-run 2>&1 | tee "$RUNNER_TEMP/package-files.txt"
+          if grep -E 'local[.]properties|Generated[.]xcconfig|flutter_export_environment[.]sh|flutter_native_integration[.]env' "$RUNNER_TEMP/package-files.txt"; then
+            echo "::error::The package includes machine-specific build files."
+            exit 1
+          fi
