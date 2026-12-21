@@ -43,7 +43,19 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
     });
   }
 
+  bool _checking = false;
+
   Future<void> _checkUpdate({bool silent = false}) async {
+    if (_checking) return;
+    setState(() => _checking = true);
+    try {
+      await _showUpdate(silent: silent);
+    } finally {
+      if (mounted) setState(() => _checking = false);
+    }
+  }
+
+  Future<void> _showUpdate({required bool silent}) async {
     final config = UpdateConfig(
       minimumRequiredVersion: AppVersion.parse(_minRequired),
       latestAvailableVersion: AppVersion.parse(_latestAvailable),
@@ -111,7 +123,7 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
             ),
             const SizedBox(height: 48),
             ElevatedButton.icon(
-              onPressed: () => _checkUpdate(),
+              onPressed: _checking ? null : () => _checkUpdate(),
               icon: const Icon(Icons.refresh),
               label: const Text('Simulate Update Check'),
               style: ElevatedButton.styleFrom(
